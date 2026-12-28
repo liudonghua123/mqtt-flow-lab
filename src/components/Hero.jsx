@@ -14,10 +14,10 @@ export default function Hero({ onNavigate }) {
         </h1>
         <p className="hero-sub">{t.hero.subtitle}</p>
         <div className="hero-actions">
-          <button className="btn btn-primary" onClick={() => onNavigate('lab')}>
+          <button className="btn btn-primary" onClick={() => onNavigate('/lab')}>
             {t.hero.ctaPrimary} <Icon name="arrow" size={17} />
           </button>
-          <button className="btn btn-ghost" onClick={() => onNavigate('glossary')}>
+          <button className="btn btn-ghost" onClick={() => onNavigate('/glossary')}>
             {t.hero.ctaSecondary}
           </button>
         </div>

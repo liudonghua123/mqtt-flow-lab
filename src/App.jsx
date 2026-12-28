@@ -1,15 +1,19 @@
 import React, { useEffect, useState } from 'react'
+import { HashRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { AppProvider, useApp } from './context/AppContext.jsx'
 import Background from './components/Background.jsx'
 import Navbar from './components/Navbar.jsx'
-import Hero from './components/Hero.jsx'
-import FlowLab from './components/FlowLab.jsx'
-import QosCompare from './components/QosCompare.jsx'
-import TopicMatcher from './components/TopicMatcher.jsx'
-import PacketAnatomy from './components/PacketAnatomy.jsx'
-import Glossary from './components/Glossary.jsx'
-import UseCases from './components/UseCases.jsx'
 import { BrandMark, Icon } from './components/Icons.jsx'
+import HomePage from './pages/HomePage.jsx'
+import LabPage from './pages/LabPage.jsx'
+import JourneyPage from './pages/JourneyPage.jsx'
+import QosPage from './pages/QosPage.jsx'
+import TopicsPage from './pages/TopicsPage.jsx'
+import PacketPage from './pages/PacketPage.jsx'
+import GlossaryPage from './pages/GlossaryPage.jsx'
+import TermPage from './pages/TermPage.jsx'
+import ScenariosPage from './pages/ScenariosPage.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
 
 const GITHUB_URL = 'https://github.com/liudonghua123/mqtt-flow-lab'
 
@@ -25,46 +29,42 @@ const DEFAULT_CFG = {
 }
 
 function Shell() {
-  const { t, navPosition, lang } = useApp()
+  const { t, navPosition } = useApp()
   const [labConfig, setLabConfig] = useState(DEFAULT_CFG)
-  const [active, setActive] = useState('overview')
-
-  const navigate = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    setActive(id)
-  }
+  const location = useLocation()
+  const navigate = useNavigate()
 
   useEffect(() => {
-    const ids = ['overview', 'lab', 'qos', 'matcher', 'anatomy', 'glossary', 'usecases']
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting)
-        if (visible.length) setActive(visible[0].target.id)
-      },
-      { rootMargin: '-22% 0px -62% 0px', threshold: 0 }
-    )
-    ids.forEach((id) => {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
-    })
-    return () => observer.disconnect()
-  }, [])
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [location.pathname])
+
+  const go = (to) => navigate(to)
 
   return (
     <div className={`app app--nav-${navPosition}`}>
       <Background />
-      <Navbar active={active} onNavigate={navigate} githubUrl={GITHUB_URL} />
-      <main className="main-content">
-        <Hero onNavigate={navigate} />
-        <FlowLab cfg={labConfig} onCfgChange={setLabConfig} />
-        <QosCompare
-          qos={labConfig.qos}
-          onPickQos={(q) => { setLabConfig((c) => ({ ...c, qos: q })); navigate('lab') }}
-        />
-        <TopicMatcher />
-        <PacketAnatomy />
-        <Glossary />
-        <UseCases />
+      <Navbar githubUrl={GITHUB_URL} />
+      <main className="main-content" key={location.pathname}>
+        <Routes>
+          <Route path="/" element={<HomePage onNavigate={go} />} />
+          <Route path="/lab" element={<LabPage cfg={labConfig} onCfgChange={setLabConfig} />} />
+          <Route path="/journey" element={<JourneyPage />} />
+          <Route
+            path="/qos"
+            element={
+              <QosPage
+                qos={labConfig.qos}
+                onPickQos={(q) => { setLabConfig((c) => ({ ...c, qos: q })); go('/lab') }}
+              />
+            }
+          />
+          <Route path="/topics" element={<TopicsPage />} />
+          <Route path="/packet" element={<PacketPage />} />
+          <Route path="/glossary" element={<GlossaryPage />} />
+          <Route path="/glossary/:id" element={<TermPage />} />
+          <Route path="/scenarios" element={<ScenariosPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
       </main>
       <footer className="footer">
         <div className="footer-inner">
@@ -77,7 +77,7 @@ function Shell() {
           </div>
           <div className="footer-right">
             <span className="mono-dim">{t.footer.note}</span>
-            <button className="btn btn-ghost btn-sm" onClick={() => navigate('overview')}>
+            <button className="btn btn-ghost btn-sm" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
               {t.footer.backTop} <Icon name="arrow" size={14} />
             </button>
           </div>
@@ -90,7 +90,9 @@ function Shell() {
 export default function App() {
   return (
     <AppProvider>
-      <Shell />
+      <HashRouter>
+        <Shell />
+      </HashRouter>
     </AppProvider>
   )
 }

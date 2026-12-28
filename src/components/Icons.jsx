@@ -30,6 +30,12 @@ export function Icon({ name, size = 18, className = '' }) {
     case 'check': return <svg {...common}><path d="M4 12.5l5 5L20 6.5" /></svg>
     case 'cross': return <svg {...common}><path d="M6 6l12 12M18 6L6 18" /></svg>
     case 'spark': return <svg {...common}><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z" /><path d="M19 17l.7 2.3L22 20l-2.3.7L19 23l-.7-2.3L16 20l2.3-.7z" /></svg>
+    case 'layers': return <svg {...common}><path d="M12 3l9 5-9 5-9-5z" /><path d="M3 12l9 5 9-5" strokeOpacity=".6" /><path d="M3 16.5l9 5 9-5" strokeOpacity=".35" /></svg>
+    case 'filter': return <svg {...common}><path d="M3 5h18l-7 8v6l-4 2v-8z" /></svg>
+    case 'packet': return <svg {...common}><rect x="3" y="6" width="18" height="12" rx="3" /><path d="M3 10.5h18" /><path d="M8 15h6" strokeOpacity=".55" /></svg>
+    case 'tree': return <svg {...common}><circle cx="12" cy="5" r="2.2" /><circle cx="5.5" cy="19" r="2.2" /><circle cx="18.5" cy="19" r="2.2" /><path d="M12 7.2V11M12 11H5.5v5.8M12 11h6.5v5.8" /></svg>
+    case 'bolt': return <svg {...common}><path d="M13 2L4 14h6l-1 8 9-12h-6z" /></svg>
+    case 'book': return <svg {...common}><path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z" /><path d="M20 4h-7a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h7z" strokeOpacity=".6" /></svg>
     default: return null
   }
 }

@@ -1,10 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import { useApp } from '../context/AppContext.jsx'
 import { BrandMark, Icon } from './Icons.jsx'
 
-const SECTIONS = ['overview', 'lab', 'qos', 'matcher', 'anatomy', 'glossary', 'usecases']
+const ROUTES = [
+  { to: '/', key: 'overview', end: true },
+  { to: '/lab', key: 'lab' },
+  { to: '/journey', key: 'journey' },
+  { to: '/qos', key: 'qos' },
+  { to: '/topics', key: 'topics' },
+  { to: '/packet', key: 'packet' },
+  { to: '/glossary', key: 'glossary' },
+  { to: '/scenarios', key: 'scenarios' },
+]
 
-export default function Navbar({ active, onNavigate, githubUrl }) {
+export default function Navbar({ githubUrl }) {
   const { t, lang, setLang, themePref, setThemePref, navPosition, setNavPosition } = useApp()
   const [menuOpen, setMenuOpen] = useState(false)
   const [prefsOpen, setPrefsOpen] = useState(false)
@@ -18,32 +28,28 @@ export default function Navbar({ active, onNavigate, githubUrl }) {
     return () => document.removeEventListener('pointerdown', onDocClick)
   }, [])
 
-  const go = (id) => {
-    onNavigate(id)
-    setMenuOpen(false)
-    setPrefsOpen(false)
-  }
-
   return (
     <header className={`navbar navbar--${navPosition}`}>
       <div className="nav-inner">
-        <button className="brand" onClick={() => go('overview')} aria-label="MQTT Flow Lab">
+        <Link className="brand" to="/" onClick={() => setMenuOpen(false)} aria-label="MQTT Flow Lab">
           <BrandMark size={34} />
           <span className="brand-text">
             <strong>MQTT Flow Lab</strong>
             <small>Interactive Protocol Guide</small>
           </span>
-        </button>
+        </Link>
 
         <nav className={`nav-links ${menuOpen ? 'is-open' : ''}`} aria-label={t.nav.menu}>
-          {SECTIONS.map((id) => (
-            <button
-              key={id}
-              className={`nav-link ${active === id ? 'is-active' : ''}`}
-              onClick={() => go(id)}
+          {ROUTES.map((r) => (
+            <NavLink
+              key={r.to}
+              to={r.to}
+              end={r.end}
+              className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}
+              onClick={() => setMenuOpen(false)}
             >
-              {t.nav[id]}
-            </button>
+              {t.nav[r.key]}
+            </NavLink>
           ))}
         </nav>
 
